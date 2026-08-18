@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pet Bu PetShop</title>
+
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+scroll-behavior:smooth;
+}
+
+
+body{
+background:#f5f8fa;
+color:#333;
+}
+
+
+/* MENU */
+
+header{
+
+background:#159957;
+padding:20px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+position:sticky;
+top:0;
+z-index:1000;
+
+}
+
+
+.logo{
+
+color:white;
+font-size:28px;
+font-weight:bold;
+
+animation:pular 2s infinite;
+
+}
+
+
+@keyframes pular{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-8px);
+}
+
+}
+
+
+
+nav a{
+
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:bold;
+
+}
+
+
+
+/* PATINHAS */
+
+.pata{
+
+position:fixed;
+font-size:35px;
+opacity:.2;
+animation:flutuar 8s infinite;
+z-index:-1;
+
+}
+
+
+.p1{
+top:20%;
+left:10%;
+}
+
+.p2{
+top:60%;
+right:10%;
+animation-delay:2s;
+}
+
+
+@keyframes flutuar{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-80px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+
+
+
+
+/* BANNER */
+
+
+.hero{
+
+height:500px;
+
+background:
+
+linear-gradient(
+rgba(0,0,0,.5),
+rgba(0,0,0,.5)
+),
+
+url("https://images.unsplash.com/photo-1583337130417-3346a1be7dee");
+
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+text-align:center;
+color:white;
+
+
+}
+
+
+.hero div{
+
+animation:entrada 1.5s;
+
+}
+
+
+@keyframes entrada{
+
+from{
+
+opacity:0;
+transform:translateY(60px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+
+
+.hero h1{
+
+font-size:45px;
+
+}
+
+
+
+.hero p{
+
+font-size:20px;
+margin:20px;
+
+}
+
+
+
+.botao{
+
+background:#159957;
+color:white;
+
+padding:15px 30px;
+
+border-radius:30px;
+
+text-decoration:none;
+font-weight:bold;
+
+display:inline-block;
+
+transition:.3s;
+
+}
+
+
+
+.botao:hover{
+
+transform:scale(1.1);
+
+background:#0d7d45;
+
+}
+
+
+
+/* SEÇÕES */
+
+
+section{
+
+padding:60px 10%;
+
+}
+
+
+.titulo{
+
+text-align:center;
+
+font-size:35px;
+
+color:#159957;
+
+margin-bottom:40px;
+
+}
+
+
+
+/* CARDS */
+
+
+.cards,
+.produtos{
+
+display:flex;
+justify-content:center;
+gap:25px;
+flex-wrap:wrap;
+
+}
+
+
+
+.card,
+.produto{
+
+background:white;
+
+padding:30px;
+
+border-radius:20px;
+
+width:280px;
+
+text-align:center;
+
+box-shadow:0 5px 15px #ddd;
+
+transition:.5s;
+
+}
+
+
+
+.card:hover,
+.produto:hover{
+
+transform:translateY(-15px);
+
+box-shadow:0 20px 30px #bbb;
+
+}
+
+
+
+.card h3{
+
+color:#159957;
+
+margin-bottom:15px;
+
+}
+
+
+
+
+/* PRODUTOS */
+
+
+.produto img{
+
+width:100%;
+height:170px;
+
+object-fit:cover;
+
+border-radius:15px;
+
+margin-bottom:15px;
+
+}
+
+
+
+
+/* CARROSSEL */
+
+
+.slider{
+
+display:flex;
+
+overflow:hidden;
+
+gap:20px;
+
+}
+
+
+.slider img{
+
+width:300px;
+height:220px;
+
+object-fit:cover;
+
+border-radius:20px;
+
+animation:movimento 12s infinite linear;
+
+}
+
+
+
+@keyframes movimento{
+
+from{
+
+transform:translateX(0);
+
+}
+
+to{
+
+transform:translateX(-600px);
+
+}
+
+}
+
+
+
+
+
+/* CONTATO */
+
+
+.contato{
+
+background:#159957;
+
+color:white;
+
+text-align:center;
+
+}
+
+
+
+.contato h2{
+
+margin-bottom:20px;
+
+}
+
+
+
+footer{
+
+background:#111;
+
+color:white;
+
+padding:20px;
+
+text-align:center;
+
+}
+
+
+
+
+
+/* CELULAR */
+
+
+@media(max-width:700px){
+
+
+header{
+
+flex-direction:column;
+
+}
+
+
+.hero h1{
+
+font-size:32px;
+
+}
+
+
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<div class="pata p1">🐾</div>
+<div class="pata p2">🐾</div>
+
+
+
+<header>
+
+
+<div class="logo">
+
+🐾 PET BU PETSHOP
+
+</div>
+
+
+<nav>
+
+<a href="#servicos">Serviços</a>
+
+<a href="#produtos">Produtos</a>
+
+<a href="#fotos">Fotos</a>
+
+<a href="#contato">Contato</a>
+
+</nav>
+
+
+</header>
+
+
+
+
+<section class="hero">
+
+
+<div>
+
+<h1>
+O melhor cuidado para seu melhor amigo
+</h1>
+
+
+<p>
+Amor, carinho e qualidade para seu pet
+</p>
+
+
+<a class="botao" href="#contato">
+Agende agora
+</a>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<section id="servicos">
+
+
+<h2 class="titulo">
+Nossos Serviços
+</h2>
+
+
+
+<div class="cards">
+
+
+<div class="card">
+
+<h3>🐶 Banho e Tosa</h3>
+
+<p>
+Seu pet limpo, cheiroso e confortável.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>🐱 Cuidados</h3>
+
+<p>
+Produtos e serviços especializados.
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>❤️ Atendimento</h3>
+
+<p>
+Cuidado como se fosse da família.
+</p>
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<section id="produtos">
+
+
+<h2 class="titulo">
+Produtos
+</h2>
+
+
+<div class="produtos">
+
+
+<div class="produto">
+
+<img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119">
+
+<h3>Rações</h3>
+
+<p>Alimentação de qualidade.</p>
+
+</div>
+
+
+
+<div class="produto">
+
+<img src="https://images.unsplash.com/photo-1601758125946-6ec2ef64daf8">
+
+<h3>Brinquedos</h3>
+
+<p>Diversão para seu pet.</p>
+
+</div>
+
+
+
+<div class="produto">
+
+<img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b">
+
+<h3>Acessórios</h3>
+
+<p>Tudo para seu animal.</p>
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<section id="fotos">
+
+
+<h2 class="titulo">
+Nossos Pets
+</h2>
+
+
+<div class="slider">
+
+
+<img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b">
+
+<img src="https://images.unsplash.com/photo-1583511655826-05700d52f4d9">
+
+<img src="https://images.unsplash.com/photo-1530281700549-e82e7bf110d6">
+
+<img src="https://images.unsplash.com/photo-1558788353-f76d92427f16">
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<section class="contato" id="contato">
+
+
+<h2>
+Entre em contato com a PET BU PETSHOP
+</h2>
+
+
+<p>
+📱 WhatsApp: (+55 61 9528-0187)
+</p>
+
+
+<p>
+📍 Endereço: (Rua 8, Quadra 20, 14-a - São Sebastião, Brasília - DF, 71694-038)
+</p>
+
+
+<br>
+
+
+<a class="botao" href="https://wa.me/556195280187" target="_blank">
+WhatsApp
+</a>
+
+
+</section>
+
+
+
+
+
+
+<footer>
+
+© 2026 PET BU PETSHOP
+
+</footer>
+
+
+
+
+<script>
+
+
+const elementos =
+document.querySelectorAll(".card,.produto");
+
+
+window.addEventListener("scroll",()=>{
+
+
+elementos.forEach(el=>{
+
+
+let topo =
+el.getBoundingClientRect().top;
+
+
+if(topo < window.innerHeight-100){
+
+
+el.style.opacity="1";
+
+el.style.transform="translateY(0)";
+
+
+}
+
+
+});
+
+
+});
+
+
+
+elementos.forEach(el=>{
+
+
+el.style.opacity="0";
+
+el.style.transform="translateY(50px)";
+
+el.style.transition="1s";
+
+
+});
+
+
+</script>
+
+
+
+</body>
+
+</html>
